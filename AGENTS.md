@@ -10,15 +10,15 @@ It serves two roles at once:
 1. **The template itself.** When someone creates a repository from it, `template-cleanup.yml` rewrites the placeholders and removes template-only files.
 2. **A working sample action.** The root `action.yml` is a "Hello World" composite action that CI tests, and that is released as `ryohidaka/composite-action-template`.
 
-Keep both roles in mind: a change to the sample action usually needs the same change in `templates/`.
+There is a single `action.yml` for both roles. Its `name`, `author` and `description` hold placeholders, which are valid YAML strings, so CI can still run it with `uses: ./`. Do not reintroduce a separate template copy of `action.yml`.
 
 ## Layout
 
 | Path                                          | Purpose                                                                                                                       |
 | --------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
-| `action.yml`                                  | Sample composite action (inputs `who-to-greet`, output `random-number`)                                                       |
+| `action.yml`                                  | Sample composite action (inputs `who-to-greet`, output `random-number`); metadata uses placeholders                           |
 | `scripts/`                                    | Shell scripts called by the action through `$GITHUB_ACTION_PATH` / `github.action_path`                                       |
-| `templates/action.yml`, `templates/README.md` | Files copied over the root ones in generated repositories, with placeholders substituted                                      |
+| `templates/README.md`                         | README for generated repositories; copied over the root `README.md` with placeholders substituted                             |
 | `.github/workflows/test.yml`                  | Runs the action with `uses: ./`                                                                                               |
 | `.github/workflows/format.yml`                | Formats `scripts/` with shfmt (`ryohidaka/action-sh-format`)                                                                  |
 | `.github/workflows/release-please.yml`        | Bumps `uses:` versions, then runs release-please                                                                              |
@@ -28,7 +28,7 @@ Keep both roles in mind: a change to the sample action usually needs the same ch
 
 ## Template placeholders
 
-`template-cleanup.yml` replaces these in `templates/README.md` and `templates/action.yml`:
+`template-cleanup.yml` replaces these in `templates/README.md` (written to `README.md`) and in `action.yml` (in place):
 
 | Placeholder      | Value                                                     |
 | ---------------- | --------------------------------------------------------- |
@@ -58,7 +58,7 @@ There are no local tests. The action is exercised by `.github/workflows/test.yml
 - Every `run:` step in a composite action needs `shell: bash`.
 - Never interpolate `${{ inputs.* }}` or other untrusted expressions directly into `run:`. Pass them through `env:` and quote the variable, as the `Set Greeting` step does.
 - Quote shell variables, including `"$GITHUB_OUTPUT"`.
-- Pin actions to a version tag. Dependabot (`.github/dependabot.yml`) groups all action updates weekly; it only scans the root directory, so update `templates/action.yml` by hand to match.
+- Pin actions to a version tag. Dependabot (`.github/dependabot.yml`) groups all action updates weekly.
 - Give workflows least-privilege `permissions:`.
 
 ### Commits and releases

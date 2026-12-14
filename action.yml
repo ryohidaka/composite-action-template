@@ -1,7 +1,15 @@
 # https://docs.github.com/en/actions/sharing-automations/creating-actions/creating-a-composite-action
 
-name: "Hello World"
-description: "Greet someone"
+name: "%DISPLAY_NAME%"
+
+author: "%AUTHOR%"
+
+description: "%DESCRIPTION%"
+
+branding:
+  color: green
+  icon: send
+
 inputs:
   who-to-greet: # id of input
     description: "Who to greet"

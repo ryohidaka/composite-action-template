@@ -62,13 +62,13 @@ jobs:
               -e "s/%NAME_SHORT%/$NAME_SHORT/g" \
               templates/README.md > README.md
 
-          # Replace placeholders in action.yml template
-          sed -e "s/%NAME%/$NAME/g" \
+          # Replace placeholders in action.yml
+          sed -i -e "s/%NAME%/$NAME/g" \
               -e "s/%AUTHOR%/$AUTHOR_ID/g" \
               -e "s/%DESCRIPTION%/$DESCRIPTION/g" \
               -e "s/%DISPLAY_NAME%/$DISPLAY_NAME/g" \
               -e "s/%NAME_SHORT%/$NAME_SHORT/g" \
-              templates/action.yml > action.yml
+              action.yml
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           DESCRIPTION: ${{ steps.get_description.outputs.description }}
