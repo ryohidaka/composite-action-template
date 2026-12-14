@@ -1,5 +1,6 @@
 # Development tools. `mise install` installs them and enables the Git hooks.
 [tools]
+actionlint = "latest"
 hk = "2.16.0"
 oxfmt = "latest"
 shellcheck = "latest"
