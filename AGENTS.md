@@ -47,7 +47,13 @@ GITHUB_REPOSITORY=octo/action-foo-bar DESCRIPTION="Example" .github/scripts/temp
 ```
 If you add a template-only file, add it to the removal list in that script.
 
-## Checks
+## Tools and checks
+
+Tools are defined in `mise.toml`. Install them with:
+
+```sh
+mise install
+```
 
 Before you finish a change, run these if they are installed:
 
