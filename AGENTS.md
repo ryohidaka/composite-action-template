@@ -50,17 +50,18 @@ If you add a template-only file, add it to the removal list in that script.
 
 ## Tools and checks
 
-Tools are defined in `mise.toml`. `oxfmt` formats YAML, JSON, Markdown and TOML; `CHANGELOG.md` is ignored in `.oxfmtrc.json`. Install them with:
+Tools are defined in `mise.toml`, and [hk](https://hk.jdx.dev/) runs them as Git hooks (`hk.pkl`). The only step for now is `oxfmt`, which formats YAML, JSON, Markdown and TOML. `CHANGELOG.md` is ignored in `.oxfmtrc.json`.
+
+Setup:
 
 ```sh
-mise install
+mise install   # also runs `hk install --mise` (postinstall hook) to enable the pre-commit hook
 ```
 
-Before you finish a change, run these if they are installed:
+Before you finish a change, run:
 
 ```sh
-shfmt -d scripts .github/scripts  # CI formats scripts/ with shfmt
-oxfmt --check .
+hk check --all      # or `hk fix --all` to apply fixes
 ```
 
 There are no local tests. The action is exercised by `.github/workflows/test.yml` on push and on pull requests to `main`.

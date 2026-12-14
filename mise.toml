@@ -1,2 +1,11 @@
+# Development tools. `mise install` installs them and enables the Git hooks.
 [tools]
+hk = "2.16.0"
 oxfmt = "latest"
+
+[env]
+# Make `hk install` and `hk init` use `mise x` by default.
+HK_MISE = "1"
+
+[hooks]
+postinstall = "hk install --mise"
