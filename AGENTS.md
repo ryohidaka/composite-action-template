@@ -53,6 +53,7 @@ If you add a template-only file, add it to the removal list in that script.
 Tools are defined in `mise.toml`, and [hk](https://hk.jdx.dev/) runs them as Git hooks (`hk.pkl`). Steps:
 
 - `oxfmt`: formats YAML, JSON, Markdown and TOML (`CHANGELOG.md` is ignored in `.oxfmtrc.json`)
+- `shellcheck`: lints shell scripts
 - `shfmt`: formats shell scripts
 
 Setup:

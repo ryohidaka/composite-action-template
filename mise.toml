@@ -2,6 +2,7 @@
 [tools]
 hk = "2.16.0"
 oxfmt = "latest"
+shellcheck = "latest"
 shfmt = "latest"
 
 [env]
