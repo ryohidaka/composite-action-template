@@ -22,7 +22,8 @@ There is a single `action.yml` for both roles. Its `name`, `author` and `descrip
 | `.github/workflows/test.yml`                  | Runs the action with `uses: ./`                                                                                               |
 | `.github/workflows/format.yml`                | Formats `scripts/` with shfmt (`ryohidaka/action-sh-format`)                                                                  |
 | `.github/workflows/release-please.yml`        | Bumps `uses:` versions, then runs release-please                                                                              |
-| `.github/workflows/template-cleanup.yml`      | Runs only in repositories generated from the template; must never act on this repository                                      |
+| `.github/workflows/template-cleanup.yml`      | Runs `.github/scripts/template-cleanup.sh`, only in repositories generated from the template; must never act on this repository |
+| `.github/scripts/`                            | Repository maintenance scripts. Not part of the action: action runtime scripts belong in `scripts/`                           |
 | `.github/workflows/dependabot-auto-merge.yml` | Auto-merges Dependabot patch and minor updates                                                                                |
 | `.release-please-config.jsonc`                | release-please options (not applied yet: the workflow passes `release-type`, which makes release-please ignore `config-file`) |
 
@@ -38,15 +39,20 @@ There is a single `action.yml` for both roles. Its `name`, `author` and `descrip
 | `%DISPLAY_NAME%` | Name without the `action-` prefix, title-cased: `Foo Bar` |
 | `%NAME_SHORT%`   | Name without the `action-` prefix: `foo-bar`              |
 
-It then deletes `templates/`, `LICENSE`, `CHANGELOG.md`, `.github/FUNDING.yml` and itself.
-If you add a template-only file, add it to that removal list.
+It then deletes `templates/`, `LICENSE`, `CHANGELOG.md`, `.github/FUNDING.yml`, the workflow and the script.
+The logic lives in `.github/scripts/template-cleanup.sh`; you can try it locally on a copy of the repository:
+
+```sh
+GITHUB_REPOSITORY=octo/action-foo-bar DESCRIPTION="Example" .github/scripts/template-cleanup.sh
+```
+If you add a template-only file, add it to the removal list in that script.
 
 ## Checks
 
 Before you finish a change, run these if they are installed:
 
 ```sh
-shfmt -d scripts        # CI formats scripts/ with shfmt
+shfmt -d scripts .github/scripts  # CI formats scripts/ with shfmt
 ```
 
 There are no local tests. The action is exercised by `.github/workflows/test.yml` on push and on pull requests to `main`.
@@ -64,5 +70,6 @@ There are no local tests. The action is exercised by `.github/workflows/test.yml
 ### Commits and releases
 
 - Use [Conventional Commits](https://www.conventionalcommits.org/) (`feat:`, `fix:`, `chore:`, ...). release-please derives versions and `CHANGELOG.md` from them.
+- Start the subject with a lowercase letter and do not end it with a period, e.g. `fix: quote variables in template cleanup`.
 - release-please runs with `release-type: simple` and reads the current version from Git tags. `feat` bumps the minor version.
 - Do not edit `CHANGELOG.md` by hand. The version in the README usage example is bumped by `ryohidaka/action-bump-uses`.
