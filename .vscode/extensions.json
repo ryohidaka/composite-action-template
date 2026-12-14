@@ -1,3 +1,8 @@
 {
-  "recommendations": ["hverlin.mise-vscode", "oxc.oxc-vscode", "mkhl.shfmt"]
+  "recommendations": [
+    "hverlin.mise-vscode",
+    "oxc.oxc-vscode",
+    "mkhl.shfmt",
+    "github.vscode-github-actions"
+  ]
 }
