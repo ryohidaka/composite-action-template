@@ -49,7 +49,7 @@ If you add a template-only file, add it to the removal list in that script.
 
 ## Tools and checks
 
-Tools are defined in `mise.toml`. Install them with:
+Tools are defined in `mise.toml`. `oxfmt` formats YAML, JSON, Markdown and TOML; `CHANGELOG.md` is ignored in `.oxfmtrc.json`. Install them with:
 
 ```sh
 mise install
@@ -59,6 +59,7 @@ Before you finish a change, run these if they are installed:
 
 ```sh
 shfmt -d scripts .github/scripts  # CI formats scripts/ with shfmt
+oxfmt --check .
 ```
 
 There are no local tests. The action is exercised by `.github/workflows/test.yml` on push and on pull requests to `main`.
