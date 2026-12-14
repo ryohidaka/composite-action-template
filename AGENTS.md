@@ -1,0 +1,68 @@
+# AGENTS.md
+
+Guidance for AI coding agents working in this repository.
+
+## What this repository is
+
+A GitHub **template repository** for building [composite actions](https://docs.github.com/en/actions/sharing-automations/creating-actions/creating-a-composite-action).
+It serves two roles at once:
+
+1. **The template itself.** When someone creates a repository from it, `template-cleanup.yml` rewrites the placeholders and removes template-only files.
+2. **A working sample action.** The root `action.yml` is a "Hello World" composite action that CI tests, and that is released as `ryohidaka/composite-action-template`.
+
+Keep both roles in mind: a change to the sample action usually needs the same change in `templates/`.
+
+## Layout
+
+| Path                                          | Purpose                                                                                                                       |
+| --------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| `action.yml`                                  | Sample composite action (inputs `who-to-greet`, output `random-number`)                                                       |
+| `scripts/`                                    | Shell scripts called by the action through `$GITHUB_ACTION_PATH` / `github.action_path`                                       |
+| `templates/action.yml`, `templates/README.md` | Files copied over the root ones in generated repositories, with placeholders substituted                                      |
+| `.github/workflows/test.yml`                  | Runs the action with `uses: ./`                                                                                               |
+| `.github/workflows/format.yml`                | Formats `scripts/` with shfmt (`ryohidaka/action-sh-format`)                                                                  |
+| `.github/workflows/release-please.yml`        | Bumps `uses:` versions, then runs release-please                                                                              |
+| `.github/workflows/template-cleanup.yml`      | Runs only in repositories generated from the template; must never act on this repository                                      |
+| `.github/workflows/dependabot-auto-merge.yml` | Auto-merges Dependabot patch and minor updates                                                                                |
+| `.release-please-config.jsonc`                | release-please options (not applied yet: the workflow passes `release-type`, which makes release-please ignore `config-file`) |
+
+## Template placeholders
+
+`template-cleanup.yml` replaces these in `templates/README.md` and `templates/action.yml`:
+
+| Placeholder      | Value                                                     |
+| ---------------- | --------------------------------------------------------- |
+| `%NAME%`         | Repository name, e.g. `action-foo-bar`                    |
+| `%AUTHOR%`       | Repository owner                                          |
+| `%DESCRIPTION%`  | Repository description                                    |
+| `%DISPLAY_NAME%` | Name without the `action-` prefix, title-cased: `Foo Bar` |
+| `%NAME_SHORT%`   | Name without the `action-` prefix: `foo-bar`              |
+
+It then deletes `templates/`, `LICENSE`, `CHANGELOG.md`, `.github/FUNDING.yml` and itself.
+If you add a template-only file, add it to that removal list.
+
+## Checks
+
+Before you finish a change, run these if they are installed:
+
+```sh
+shfmt -d scripts        # CI formats scripts/ with shfmt
+```
+
+There are no local tests. The action is exercised by `.github/workflows/test.yml` on push and on pull requests to `main`.
+
+## Conventions
+
+### Composite actions and workflows
+
+- Every `run:` step in a composite action needs `shell: bash`.
+- Never interpolate `${{ inputs.* }}` or other untrusted expressions directly into `run:`. Pass them through `env:` and quote the variable, as the `Set Greeting` step does.
+- Quote shell variables, including `"$GITHUB_OUTPUT"`.
+- Pin actions to a version tag. Dependabot (`.github/dependabot.yml`) groups all action updates weekly; it only scans the root directory, so update `templates/action.yml` by hand to match.
+- Give workflows least-privilege `permissions:`.
+
+### Commits and releases
+
+- Use [Conventional Commits](https://www.conventionalcommits.org/) (`feat:`, `fix:`, `chore:`, ...). release-please derives versions and `CHANGELOG.md` from them.
+- release-please runs with `release-type: simple` and reads the current version from Git tags. `feat` bumps the minor version.
+- Do not edit `CHANGELOG.md` by hand. The version in the README usage example is bumped by `ryohidaka/action-bump-uses`.
