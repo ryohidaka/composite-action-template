@@ -50,7 +50,10 @@ If you add a template-only file, add it to the removal list in that script.
 
 ## Tools and checks
 
-Tools are defined in `mise.toml`, and [hk](https://hk.jdx.dev/) runs them as Git hooks (`hk.pkl`). The only step for now is `oxfmt`, which formats YAML, JSON, Markdown and TOML. `CHANGELOG.md` is ignored in `.oxfmtrc.json`.
+Tools are defined in `mise.toml`, and [hk](https://hk.jdx.dev/) runs them as Git hooks (`hk.pkl`). Steps:
+
+- `oxfmt`: formats YAML, JSON, Markdown and TOML (`CHANGELOG.md` is ignored in `.oxfmtrc.json`)
+- `shfmt`: formats shell scripts
 
 Setup:
 

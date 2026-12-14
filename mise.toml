@@ -2,6 +2,7 @@
 [tools]
 hk = "2.16.0"
 oxfmt = "latest"
+shfmt = "latest"
 
 [env]
 # Make `hk install` and `hk init` use `mise x` by default.

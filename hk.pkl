@@ -4,4 +4,5 @@ import "hk:/Builtins.pkl"
 // Shared by the pre-commit, check and fix hooks.
 steps {
   ["oxfmt"] = Builtins.oxfmt
+  ["shfmt"] = Builtins.shfmt
 }
