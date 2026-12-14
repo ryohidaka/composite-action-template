@@ -14,18 +14,18 @@ There is a single `action.yml` for both roles. Its `name`, `author` and `descrip
 
 ## Layout
 
-| Path                                          | Purpose                                                                                                                       |
-| --------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
-| `action.yml`                                  | Sample composite action (inputs `who-to-greet`, output `random-number`); metadata uses placeholders                           |
-| `scripts/`                                    | Shell scripts called by the action through `$GITHUB_ACTION_PATH` / `github.action_path`                                       |
-| `templates/README.md`                         | README for generated repositories; copied over the root `README.md` with placeholders substituted                             |
-| `.github/workflows/test.yml`                  | Runs the action with `uses: ./`                                                                                               |
-| `.github/workflows/format.yml`                | Formats `scripts/` with shfmt (`ryohidaka/action-sh-format`)                                                                  |
-| `.github/workflows/release-please.yml`        | Bumps `uses:` versions, then runs release-please                                                                              |
+| Path                                          | Purpose                                                                                                                         |
+| --------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| `action.yml`                                  | Sample composite action (inputs `who-to-greet`, output `random-number`); metadata uses placeholders                             |
+| `scripts/`                                    | Shell scripts called by the action through `$GITHUB_ACTION_PATH` / `github.action_path`                                         |
+| `templates/README.md`                         | README for generated repositories; copied over the root `README.md` with placeholders substituted                               |
+| `.github/workflows/test.yml`                  | Runs the action with `uses: ./`                                                                                                 |
+| `.github/workflows/format.yml`                | Formats `scripts/` with shfmt (`ryohidaka/action-sh-format`)                                                                    |
+| `.github/workflows/release-please.yml`        | Bumps `uses:` versions, then runs release-please                                                                                |
 | `.github/workflows/template-cleanup.yml`      | Runs `.github/scripts/template-cleanup.sh`, only in repositories generated from the template; must never act on this repository |
-| `.github/scripts/`                            | Repository maintenance scripts. Not part of the action: action runtime scripts belong in `scripts/`                           |
-| `.github/workflows/dependabot-auto-merge.yml` | Auto-merges Dependabot patch and minor updates                                                                                |
-| `.release-please-config.jsonc`                | release-please options (not applied yet: the workflow passes `release-type`, which makes release-please ignore `config-file`) |
+| `.github/scripts/`                            | Repository maintenance scripts. Not part of the action: action runtime scripts belong in `scripts/`                             |
+| `.github/workflows/dependabot-auto-merge.yml` | Auto-merges Dependabot patch and minor updates                                                                                  |
+| `.release-please-config.jsonc`                | release-please options (not applied yet: the workflow passes `release-type`, which makes release-please ignore `config-file`)   |
 
 ## Template placeholders
 
@@ -45,6 +45,7 @@ The logic lives in `.github/scripts/template-cleanup.sh`; you can try it locally
 ```sh
 GITHUB_REPOSITORY=octo/action-foo-bar DESCRIPTION="Example" .github/scripts/template-cleanup.sh
 ```
+
 If you add a template-only file, add it to the removal list in that script.
 
 ## Tools and checks
