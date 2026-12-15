@@ -26,16 +26,10 @@ jobs:
       - name: Fetch Sources
         uses: actions/checkout@v7
 
-      - name: Get repository description
-        id: get_description
-        uses: ryohidaka/action-get-description@v0.1.1
-        with:
-          token: ${{ secrets.GITHUB_TOKEN }}
-
       - name: Replace placeholders and remove template files
         run: .github/scripts/template-cleanup.sh
         env:
-          DESCRIPTION: ${{ steps.get_description.outputs.description }}
+          DESCRIPTION: ${{ github.event.repository.description }}
 
       - name: Commit and push changes
         uses: ryohidaka/action-commit-push@v0.6.0
