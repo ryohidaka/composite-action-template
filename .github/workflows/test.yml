@@ -6,6 +6,9 @@ on:
   pull_request:
     branches: [main]
 
+permissions:
+  contents: read
+
 jobs:
   test_job:
     runs-on: ubuntu-latest
@@ -19,7 +22,70 @@ jobs:
         with:
           who-to-greet: "Mona the Octocat"
 
-      - run: echo random-number "$RANDOM_NUMBER"
+      - name: Check outputs
+        run: |
+          echo "random-number: $RANDOM_NUMBER"
+          if [[ ! "$RANDOM_NUMBER" =~ ^[0-9]+$ ]]; then
+            echo "::error::random-number is not a number: '$RANDOM_NUMBER'"
+            exit 1
+          fi
         shell: bash
         env:
           RANDOM_NUMBER: ${{ steps.foo.outputs.random-number }}
+
+  # Simulates a repository generated from the template, which is the only place
+  # template-cleanup.sh runs for real.
+  template_cleanup:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Run template cleanup on a copy
+        run: |
+          mkdir generated
+          git ls-files | tar -cf - -T - | tar -xf - -C generated
+          cd generated
+          .github/scripts/template-cleanup.sh
+        env:
+          GITHUB_REPOSITORY: octo/action-foo-bar
+          # Characters that need escaping for sed and for YAML.
+          DESCRIPTION: 'Copy a/b & "c:\d"'
+
+      - name: Check generated files
+        working-directory: generated
+        run: |
+          status=0
+          if grep -nE '%(NAME|AUTHOR|DESCRIPTION|DISPLAY_NAME|NAME_SHORT)%' README.md action.yml; then
+            echo "::error::Placeholders were left unreplaced."
+            status=1
+          fi
+          for path in templates LICENSE CHANGELOG.md .github/FUNDING.yml \
+            .github/workflows/template-cleanup.yml .github/scripts/template-cleanup.sh; do
+            if [[ -e "$path" ]]; then
+              echo "::error::$path was not removed."
+              status=1
+            fi
+          done
+          if [[ "$(head -n 1 README.md)" != "# Foo Bar" ]]; then
+            echo "::error::Unexpected README title: $(head -n 1 README.md)"
+            status=1
+          fi
+          exit "$status"
+        shell: bash
+
+      - name: Run generated action
+        id: generated
+        uses: ./generated
+        with:
+          who-to-greet: "Mona the Octocat"
+
+      - name: Check generated action outputs
+        run: |
+          if [[ ! "$RANDOM_NUMBER" =~ ^[0-9]+$ ]]; then
+            echo "::error::random-number is not a number: '$RANDOM_NUMBER'"
+            exit 1
+          fi
+        shell: bash
+        env:
+          RANDOM_NUMBER: ${{ steps.generated.outputs.random-number }}
