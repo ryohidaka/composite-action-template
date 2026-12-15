@@ -21,11 +21,12 @@ There is a single `action.yml` for both roles. Its `name`, `author` and `descrip
 | `templates/README.md`                         | README for generated repositories; copied over the root `README.md` with placeholders substituted                               |
 | `.github/workflows/test.yml`                  | Runs the action with `uses: ./`                                                                                                 |
 | `.github/workflows/format.yml`                | Formats `scripts/` with shfmt (`ryohidaka/action-sh-format`)                                                                    |
-| `.github/workflows/release-please.yml`        | Bumps `uses:` versions, then runs release-please                                                                                |
+| `.github/workflows/release.yml`               | Run by hand: computes the next version with git-cliff, updates `CHANGELOG.md`, tags and creates a draft release                 |
+| `.github/workflows/bump-uses.yml`             | Updates the version in the README usage example to the latest published release (`ryohidaka/action-bump-uses`)                  |
 | `.github/workflows/template-cleanup.yml`      | Runs `.github/scripts/template-cleanup.sh`, only in repositories generated from the template; must never act on this repository |
 | `.github/scripts/`                            | Repository maintenance scripts. Not part of the action: action runtime scripts belong in `scripts/`                             |
 | `.github/workflows/dependabot-auto-merge.yml` | Auto-merges Dependabot patch and minor updates                                                                                  |
-| `.release-please-config.jsonc`                | release-please options (not applied yet: the workflow passes `release-type`, which makes release-please ignore `config-file`)   |
+| `cliff.toml`                                  | git-cliff configuration: changelog format and version bump rules                                                                |
 
 ## Template placeholders
 
@@ -83,7 +84,8 @@ There are no local tests. The action is exercised by `.github/workflows/test.yml
 
 ### Commits and releases
 
-- Use [Conventional Commits](https://www.conventionalcommits.org/) (`feat:`, `fix:`, `chore:`, ...). release-please derives versions and `CHANGELOG.md` from them.
+- Use [Conventional Commits](https://www.conventionalcommits.org/) (`feat:`, `fix:`, `chore:`, ...). git-cliff derives versions and `CHANGELOG.md` from them; only `feat`, `fix`, `perf`, `revert` and breaking changes are released and listed.
 - Start the subject with a lowercase letter and do not end it with a period, e.g. `fix: quote variables in template cleanup`.
-- release-please runs with `release-type: simple` and reads the current version from Git tags. `feat` bumps the minor version.
+- Versions come from Git tags (`vX.Y.Z`). Below 1.0.0, `feat` and `fix` bump the patch version and breaking changes bump the minor version (`[bump]` in `cliff.toml`).
+- To release, run the Release workflow from the Actions tab, then publish the draft release on GitHub. `.github/scripts/update-changelog.sh` adds the new entry below the title of `CHANGELOG.md`.
 - Do not edit `CHANGELOG.md` by hand. The version in the README usage example is bumped by `ryohidaka/action-bump-uses`.
