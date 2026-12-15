@@ -13,14 +13,12 @@ Template to create composite-action for GitHub Actions.
 ```yml
 on: [push]
 
-permissions:
-  contents: write
-
 jobs:
   action-name:
     runs-on: ubuntu-latest
     steps:
-      - uses: ryohidaka/composite-action-template@v0.4.3
+      - id: foo
+        uses: ryohidaka/composite-action-template@v0.4.3
         with:
           who-to-greet: "Mona the Octocat"
 
