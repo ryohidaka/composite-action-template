@@ -9,13 +9,14 @@ on:
       - main
 
 jobs:
-  # Run a cleaning process only if the workflow is triggered by the non-"composite-action-template" repository.
+  # Run only in repositories generated from the template: not in the template itself
+  # (marked as a template repository in its settings) and not in its forks.
   template-cleanup:
     name: Template Cleanup
 
     runs-on: ubuntu-latest
 
-    if: github.event.repository.name != 'composite-action-template'
+    if: ${{ !github.event.repository.is_template && !github.event.repository.fork }}
 
     permissions:
       contents: write

@@ -7,7 +7,7 @@ Guidance for AI coding agents working in this repository.
 A GitHub **template repository** for building [composite actions](https://docs.github.com/en/actions/sharing-automations/creating-actions/creating-a-composite-action).
 It serves two roles at once:
 
-1. **The template itself.** When someone creates a repository from it, `template-cleanup.yml` rewrites the placeholders and removes template-only files.
+1. **The template itself.** When someone creates a repository from it, `template-cleanup.yml` rewrites the placeholders and removes template-only files. It tells the template apart from generated repositories by the "Template repository" setting (`is_template`) and skips forks, so keep that setting enabled here.
 2. **A working sample action.** The root `action.yml` is a "Hello World" composite action that CI tests, and that is released as `ryohidaka/composite-action-template`.
 
 There is a single `action.yml` for both roles. Its `name`, `author` and `description` hold placeholders, which are valid YAML strings, so CI can still run it with `uses: ./`. Do not reintroduce a separate template copy of `action.yml`.
