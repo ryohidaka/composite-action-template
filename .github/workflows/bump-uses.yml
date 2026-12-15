@@ -2,17 +2,37 @@ name: Bump Uses
 
 # Updates the version in the README usage example to the latest published release.
 on:
-  push:
-    branches:
-      - main
+  release:
+    types: [published]
   workflow_dispatch:
 
 permissions:
   contents: write
 
+concurrency:
+  group: bump-uses
+
 jobs:
   bump-uses:
     runs-on: ubuntu-latest
     steps:
-      - name: Bump Uses
-        uses: ryohidaka/action-bump-uses@v0.4.0
+      # A release event checks out the tag by default: check out the default branch to push to it.
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+
+      - name: Update README.md
+        run: |
+          version="$(gh release view --json tagName --jq .tagName)"
+          sed -i -E "s#(uses: $GITHUB_REPOSITORY)@v[0-9.]+#\1@$version#g" README.md
+          if git diff --quiet README.md; then
+            echo "README.md already uses $version."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "docs: bump version in readme to $version" README.md
+          git push
+        env:
+          GH_TOKEN: ${{ github.token }}

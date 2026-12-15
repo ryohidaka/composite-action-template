@@ -22,7 +22,7 @@ There is a single `action.yml` for both roles. Its `name`, `author` and `descrip
 | `.github/workflows/test.yml`                  | Runs the action with `uses: ./`                                                                                                 |
 | `.github/workflows/lint.yml`                  | Runs `hk check --all` with the tools from `mise.toml`                                                                           |
 | `.github/workflows/release.yml`               | Run by hand: computes the next version with git-cliff, updates `CHANGELOG.md`, tags and creates a draft release                 |
-| `.github/workflows/bump-uses.yml`             | Updates the version in the README usage example to the latest published release (`ryohidaka/action-bump-uses`)                  |
+| `.github/workflows/bump-uses.yml`             | On release publish, updates the version in the README usage example to the latest published release                             |
 | `.github/workflows/template-cleanup.yml`      | Runs `.github/scripts/template-cleanup.sh`, only in repositories generated from the template; must never act on this repository |
 | `.github/scripts/`                            | Repository maintenance scripts. Not part of the action: action runtime scripts belong in `scripts/`                             |
 | `.github/workflows/dependabot-auto-merge.yml` | Auto-merges Dependabot patch and minor updates                                                                                  |
@@ -88,4 +88,4 @@ There are no local tests. The action is exercised by `.github/workflows/test.yml
 - Start the subject with a lowercase letter and do not end it with a period, e.g. `fix: quote variables in template cleanup`.
 - Versions come from Git tags (`vX.Y.Z`). Below 1.0.0, `feat` and `fix` bump the patch version and breaking changes bump the minor version (`[bump]` in `cliff.toml`).
 - To release, run the Release workflow from the Actions tab, then publish the draft release on GitHub. `.github/scripts/update-changelog.sh` adds the new entry below the title of `CHANGELOG.md`.
-- Do not edit `CHANGELOG.md` by hand. The version in the README usage example is bumped by `ryohidaka/action-bump-uses`.
+- Do not edit `CHANGELOG.md` by hand. Publishing a release runs `bump-uses.yml`, which bumps the version in the README usage example.
