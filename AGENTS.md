@@ -20,7 +20,7 @@ There is a single `action.yml` for both roles. Its `name`, `author` and `descrip
 | `scripts/`                                    | Shell scripts called by the action through `$GITHUB_ACTION_PATH` / `github.action_path`                                         |
 | `templates/README.md`                         | README for generated repositories; copied over the root `README.md` with placeholders substituted                               |
 | `.github/workflows/test.yml`                  | Runs the action with `uses: ./`                                                                                                 |
-| `.github/workflows/format.yml`                | Formats `scripts/` with shfmt (`ryohidaka/action-sh-format`)                                                                    |
+| `.github/workflows/lint.yml`                  | Runs `hk check --all` with the tools from `mise.toml`                                                                           |
 | `.github/workflows/release.yml`               | Run by hand: computes the next version with git-cliff, updates `CHANGELOG.md`, tags and creates a draft release                 |
 | `.github/workflows/bump-uses.yml`             | Updates the version in the README usage example to the latest published release (`ryohidaka/action-bump-uses`)                  |
 | `.github/workflows/template-cleanup.yml`      | Runs `.github/scripts/template-cleanup.sh`, only in repositories generated from the template; must never act on this repository |
