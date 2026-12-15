@@ -29,18 +29,31 @@ echo "DESCRIPTION: $DESCRIPTION"
 echo "DISPLAY_NAME: $DISPLAY_NAME"
 echo "NAME_SHORT: $NAME_SHORT"
 
-# Prints the given file with every placeholder replaced.
+# Escapes a value for use as the replacement in a sed `s/.../.../` command.
+escape_sed() {
+	printf '%s' "$1" | sed -e 's/[\/&]/\\&/g'
+}
+
+# Escapes a value for use inside a double-quoted YAML string.
+escape_yaml() {
+	local value="${1//\\/\\\\}"
+	printf '%s' "${value//\"/\\\"}"
+}
+
+# Prints the file given as $1 with every placeholder replaced.
+# $2 is the description to insert, already escaped for the file's format.
 replace_placeholders() {
-	sed -e "s/%NAME%/$NAME/g" \
-		-e "s/%AUTHOR%/$AUTHOR_ID/g" \
-		-e "s/%DESCRIPTION%/$DESCRIPTION/g" \
-		-e "s/%DISPLAY_NAME%/$DISPLAY_NAME/g" \
-		-e "s/%NAME_SHORT%/$NAME_SHORT/g" \
+	sed -e "s/%NAME%/$(escape_sed "$NAME")/g" \
+		-e "s/%AUTHOR%/$(escape_sed "$AUTHOR_ID")/g" \
+		-e "s/%DESCRIPTION%/$(escape_sed "$2")/g" \
+		-e "s/%DISPLAY_NAME%/$(escape_sed "$DISPLAY_NAME")/g" \
+		-e "s/%NAME_SHORT%/$(escape_sed "$NAME_SHORT")/g" \
 		"$1"
 }
 
-replace_placeholders templates/README.md >README.md
-replace_placeholders action.yml >action.yml.tmp
+replace_placeholders templates/README.md "$DESCRIPTION" >README.md
+# action.yml quotes its values with double quotes.
+replace_placeholders action.yml "$(escape_yaml "$DESCRIPTION")" >action.yml.tmp
 mv action.yml.tmp action.yml
 
 # Template-only files. Keep this list in sync with AGENTS.md.
