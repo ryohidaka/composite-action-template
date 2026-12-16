@@ -8,6 +8,12 @@
 
 Template to create composite-action for GitHub Actions.
 
+## Getting started
+
+1. Click **Use this template** and create a repository. Name it `action-<name>` (e.g. `action-foo-bar`) and give it a description.
+2. On the first push, the Template Cleanup workflow fills in the action name, author and description, replaces `README.md` and `AGENTS.md` with versions for your action, and removes the template-only files.
+3. Add the inputs, outputs and steps of your action to `action.yml`. CI runs it on Ubuntu, macOS and Windows.
+
 ## Usage
 
 ```yml
