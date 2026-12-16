@@ -4,15 +4,17 @@
 #
 # Run by .github/workflows/template-cleanup.yml from the repository root.
 # Environment:
-#   GITHUB_REPOSITORY  owner/name (set by GitHub Actions)
+#   REPOSITORY         owner/name (optional). Defaults to GITHUB_REPOSITORY, which GitHub Actions
+#                      sets and a workflow cannot override, so tests pass the name here.
 #   DESCRIPTION        repository description (optional)
 set -euo pipefail
 
-: "${GITHUB_REPOSITORY:?GITHUB_REPOSITORY must be set to owner/name}"
+REPOSITORY="${REPOSITORY:-${GITHUB_REPOSITORY:-}}"
+: "${REPOSITORY:?REPOSITORY or GITHUB_REPOSITORY must be set to owner/name}"
 DESCRIPTION="${DESCRIPTION:-}"
 
-NAME="${GITHUB_REPOSITORY#*/}"
-AUTHOR_ID="${GITHUB_REPOSITORY%%/*}"
+NAME="${REPOSITORY#*/}"
+AUTHOR_ID="${REPOSITORY%%/*}"
 
 # action-foo-bar -> NAME_SHORT=foo-bar, DISPLAY_NAME="Foo Bar"
 if [[ "$NAME" == action-* ]]; then

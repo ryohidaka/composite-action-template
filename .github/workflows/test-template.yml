@@ -27,7 +27,8 @@ jobs:
           cd generated
           .github/scripts/template-cleanup.sh
         env:
-          GITHUB_REPOSITORY: octo/action-foo-bar
+          # GITHUB_REPOSITORY cannot be overridden in a workflow.
+          REPOSITORY: octo/action-foo-bar
           # Characters that need escaping for sed and for YAML.
           DESCRIPTION: 'Copy a/b & "c:\d"'
 

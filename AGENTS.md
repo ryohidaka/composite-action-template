@@ -46,7 +46,7 @@ It then deletes `templates/`, `LICENSE`, `CHANGELOG.md`, `.github/FUNDING.yml`, 
 The logic lives in `.github/scripts/template-cleanup.sh`; you can try it locally on a copy of the repository:
 
 ```sh
-GITHUB_REPOSITORY=octo/action-foo-bar DESCRIPTION="Example" .github/scripts/template-cleanup.sh
+REPOSITORY=octo/action-foo-bar DESCRIPTION="Example" .github/scripts/template-cleanup.sh
 ```
 
 If you add a template-only file, add it to the removal list in that script.
