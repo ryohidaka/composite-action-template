@@ -41,7 +41,7 @@ There is a single `action.yml` for both roles. Its `name`, `author` and `descrip
 | `%DISPLAY_NAME%` | Name without the `action-` prefix, title-cased: `Foo Bar` |
 | `%NAME_SHORT%`   | Name without the `action-` prefix: `foo-bar`              |
 
-It then deletes `templates/`, `LICENSE`, `CHANGELOG.md`, `.github/FUNDING.yml`, `test-template.yml`, the workflow and the script.
+It then deletes `templates/`, this `AGENTS.md` (it describes the template), `LICENSE`, `CHANGELOG.md`, `.github/FUNDING.yml`, `test-template.yml`, the workflow and the script.
 The logic lives in `.github/scripts/template-cleanup.sh`; you can try it locally on a copy of the repository:
 
 ```sh

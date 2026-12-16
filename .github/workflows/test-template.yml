@@ -39,7 +39,7 @@ jobs:
             echo "::error::Placeholders were left unreplaced."
             status=1
           fi
-          for path in templates LICENSE CHANGELOG.md .github/FUNDING.yml \
+          for path in templates AGENTS.md LICENSE CHANGELOG.md .github/FUNDING.yml \
             .github/workflows/template-cleanup.yml .github/workflows/test-template.yml \
             .github/scripts/template-cleanup.sh; do
             if [[ -e "$path" ]]; then

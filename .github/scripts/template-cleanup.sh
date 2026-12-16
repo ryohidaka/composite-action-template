@@ -59,6 +59,7 @@ mv action.yml.tmp action.yml
 # Template-only files. Keep this list in sync with AGENTS.md.
 rm -rf \
 	templates \
+	AGENTS.md \
 	LICENSE \
 	CHANGELOG.md \
 	.github/FUNDING.yml \
