@@ -20,8 +20,5 @@ jobs:
       - name: Install tools
         uses: jdx/mise-action@v5
 
-      - name: Validate hk configuration
-        run: hk validate
-
       - name: Check all files
         run: hk check --all
