@@ -15,8 +15,10 @@ Guidance for AI coding agents working in this repository.
 | `.github/workflows/lint.yml`                  | Runs `hk check --all` with the tools from `mise.toml`                                                           |
 | `.github/workflows/release.yml`               | Run by hand: computes the next version with git-cliff, updates `CHANGELOG.md`, tags and creates a draft release |
 | `.github/workflows/bump-uses.yml`             | On release publish, updates the version in the README usage example to the latest published release             |
-| `.github/scripts/`                            | Repository maintenance scripts. Not part of the action: action runtime scripts belong in `scripts/`             |
 | `.github/workflows/dependabot-auto-merge.yml` | Auto-merges Dependabot patch and minor updates                                                                  |
+| `.github/scripts/`                            | Repository maintenance scripts. Not part of the action: action runtime scripts belong in `scripts/`             |
+| `.github/dependabot.yml`                      | Weekly grouped updates of the actions used in workflows                                                         |
+| `mise.toml`, `hk.pkl`, `.oxfmtrc.json`        | Development tools, Git hooks and formatter settings (see [Tools and checks](#tools-and-checks))                 |
 | `cliff.toml`                                  | git-cliff configuration: changelog format and version bump rules                                                |
 | `.gitattributes`                              | Checks files out with LF line endings, so `shell: bash` scripts also run on Windows runners                     |
 

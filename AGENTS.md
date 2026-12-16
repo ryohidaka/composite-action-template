@@ -25,10 +25,14 @@ There is a single `action.yml` for both roles. Its `name`, `author` and `descrip
 | `.github/workflows/release.yml`               | Run by hand: computes the next version with git-cliff, updates `CHANGELOG.md`, tags and creates a draft release                 |
 | `.github/workflows/bump-uses.yml`             | On release publish, updates the version in the README usage example to the latest published release                             |
 | `.github/workflows/template-cleanup.yml`      | Runs `.github/scripts/template-cleanup.sh`, only in repositories generated from the template; must never act on this repository |
-| `.github/scripts/`                            | Repository maintenance scripts. Not part of the action: action runtime scripts belong in `scripts/`                             |
 | `.github/workflows/dependabot-auto-merge.yml` | Auto-merges Dependabot patch and minor updates                                                                                  |
+| `.github/scripts/`                            | Repository maintenance scripts. Not part of the action: action runtime scripts belong in `scripts/`                             |
+| `.github/dependabot.yml`                      | Weekly grouped updates of the actions used in workflows                                                                         |
+| `.github/FUNDING.yml`                         | Sponsor links of this repository; template-only                                                                                 |
+| `mise.toml`, `hk.pkl`, `.oxfmtrc.json`        | Development tools, Git hooks and formatter settings (see [Tools and checks](#tools-and-checks))                                 |
 | `cliff.toml`                                  | git-cliff configuration: changelog format and version bump rules                                                                |
 | `.gitattributes`                              | Checks files out with LF line endings, so `shell: bash` scripts also run on Windows runners                                     |
+| `CHANGELOG.md`, `LICENSE`                     | Changelog and license of this repository; template-only                                                                         |
 
 ## Template placeholders
 
