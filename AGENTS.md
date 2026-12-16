@@ -19,7 +19,7 @@ There is a single `action.yml` for both roles. Its `name`, `author` and `descrip
 | `action.yml`                                  | Empty sample composite action (`steps: []`); metadata uses placeholders                                                         |
 | `templates/README.md`                         | README for generated repositories; copied over the root `README.md` with placeholders substituted                               |
 | `templates/AGENTS.md`                         | AGENTS.md for generated repositories; copied over this file with placeholders substituted. Keep it in step with this file       |
-| `.github/workflows/test.yml`                  | Runs the action with `uses: ./`                                                                                                 |
+| `.github/workflows/test.yml`                  | Runs the action with `uses: ./` on Ubuntu, macOS and Windows                                                                    |
 | `.github/workflows/test-template.yml`         | Runs `template-cleanup.sh` on a copy of the repository and checks the result; template-only                                     |
 | `.github/workflows/lint.yml`                  | Runs `hk check --all` with the tools from `mise.toml`                                                                           |
 | `.github/workflows/release.yml`               | Run by hand: computes the next version with git-cliff, updates `CHANGELOG.md`, tags and creates a draft release                 |
@@ -72,13 +72,14 @@ Before you finish a change, run:
 hk check --all      # or `hk fix --all` to apply fixes
 ```
 
-There are no local tests. On push and on pull requests to `main`, `.github/workflows/test.yml` runs the action and `.github/workflows/test-template.yml` runs the template cleanup.
+There are no local tests. On push and on pull requests to `main`, `.github/workflows/test.yml` runs the action on `ubuntu-latest`, `macos-latest` and `windows-latest`, and `.github/workflows/test-template.yml` runs the template cleanup.
 
 ## Conventions
 
 ### Composite actions and workflows
 
-- Every `run:` step in a composite action needs `shell: bash`.
+- Every `run:` step in a composite action needs `shell: bash`. Steps of workflows that run on Windows need it too, because the default shell there is PowerShell.
+- Keep shell scripts portable across the three runners: GNU tools on Linux, BSD tools on macOS, Git Bash on Windows. For example, avoid `sed -i` and other GNU-only options.
 - Never interpolate `${{ inputs.* }}` or other untrusted expressions directly into `run:`. Pass them through `env:` and quote the variable.
 - Put shell scripts the action runs in `scripts/` and call them through `$GITHUB_ACTION_PATH` / `github.action_path`.
 - Quote shell variables, including `"$GITHUB_OUTPUT"`.

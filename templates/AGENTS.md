@@ -11,7 +11,7 @@ Guidance for AI coding agents working in this repository.
 | Path                                          | Purpose                                                                                                         |
 | --------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
 | `action.yml`                                  | Action metadata (inputs, outputs) and its steps                                                                 |
-| `.github/workflows/test.yml`                  | Runs the action with `uses: ./`                                                                                 |
+| `.github/workflows/test.yml`                  | Runs the action with `uses: ./` on Ubuntu, macOS and Windows                                                    |
 | `.github/workflows/lint.yml`                  | Runs `hk check --all` with the tools from `mise.toml`                                                           |
 | `.github/workflows/release.yml`               | Run by hand: computes the next version with git-cliff, updates `CHANGELOG.md`, tags and creates a draft release |
 | `.github/workflows/bump-uses.yml`             | On release publish, updates the version in the README usage example to the latest published release             |
@@ -43,13 +43,15 @@ Before you finish a change, run:
 hk check --all      # or `hk fix --all` to apply fixes
 ```
 
-There are no local tests. `.github/workflows/test.yml` runs the action on push and on pull requests to `main`.
+There are no local tests. `.github/workflows/test.yml` runs the action on `ubuntu-latest`, `macos-latest` and `windows-latest` on push and on pull requests to `main`.
+If the action does not support a runner OS, remove that OS from the matrix and say so in `README.md`.
 
 ## Conventions
 
 ### Composite actions and workflows
 
-- Every `run:` step in a composite action needs `shell: bash`.
+- Every `run:` step in a composite action needs `shell: bash`. Steps of workflows that run on Windows need it too, because the default shell there is PowerShell.
+- Keep shell scripts portable across the runners in the test matrix: GNU tools on Linux, BSD tools on macOS, Git Bash on Windows. For example, avoid `sed -i` and other GNU-only options.
 - Never interpolate `${{ inputs.* }}` or other untrusted expressions directly into `run:`. Pass them through `env:` and quote the variable.
 - Put shell scripts the action runs in `scripts/` and call them through `$GITHUB_ACTION_PATH` / `github.action_path`.
 - Quote shell variables, including `"$GITHUB_OUTPUT"`.
