@@ -12,25 +12,5 @@ Template to create composite-action for GitHub Actions.
 
 ```yml
 steps:
-  - id: foo
-    uses: ryohidaka/composite-action-template@v0.4.3
-    with:
-      who-to-greet: "Mona the Octocat"
-
-  - run: echo random-number "$RANDOM_NUMBER"
-    shell: bash
-    env:
-      RANDOM_NUMBER: ${{ steps.foo.outputs.random-number }}
+  - uses: ryohidaka/composite-action-template@v0.4.3
 ```
-
-## Inputs
-
-| Input          | Description  | Required | Default |
-| -------------- | ------------ | -------- | ------- |
-| `who-to-greet` | Who to greet | ✅       | `World` |
-
-## Outputs
-
-| Output          | Description   | Example |
-| --------------- | ------------- | ------- |
-| `random-number` | Random number | `9999`  |

@@ -17,18 +17,4 @@ jobs:
         uses: actions/checkout@v7
 
       - name: Run test action
-        id: foo
         uses: "./"
-        with:
-          who-to-greet: "Mona the Octocat"
-
-      - name: Check outputs
-        run: |
-          echo "random-number: $RANDOM_NUMBER"
-          if [[ ! "$RANDOM_NUMBER" =~ ^[0-9]+$ ]]; then
-            echo "::error::random-number is not a number: '$RANDOM_NUMBER'"
-            exit 1
-          fi
-        shell: bash
-        env:
-          RANDOM_NUMBER: ${{ steps.foo.outputs.random-number }}

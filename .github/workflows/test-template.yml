@@ -60,17 +60,4 @@ jobs:
         shell: bash
 
       - name: Run generated action
-        id: generated
         uses: ./generated
-        with:
-          who-to-greet: "Mona the Octocat"
-
-      - name: Check generated action outputs
-        run: |
-          if [[ ! "$RANDOM_NUMBER" =~ ^[0-9]+$ ]]; then
-            echo "::error::random-number is not a number: '$RANDOM_NUMBER'"
-            exit 1
-          fi
-        shell: bash
-        env:
-          RANDOM_NUMBER: ${{ steps.generated.outputs.random-number }}

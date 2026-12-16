@@ -11,7 +11,6 @@ Guidance for AI coding agents working in this repository.
 | Path                                          | Purpose                                                                                                         |
 | --------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
 | `action.yml`                                  | Action metadata (inputs, outputs) and its steps                                                                 |
-| `scripts/`                                    | Shell scripts called by the action through `$GITHUB_ACTION_PATH` / `github.action_path`                         |
 | `.github/workflows/test.yml`                  | Runs the action with `uses: ./`                                                                                 |
 | `.github/workflows/lint.yml`                  | Runs `hk check --all` with the tools from `mise.toml`                                                           |
 | `.github/workflows/release.yml`               | Run by hand: computes the next version with git-cliff, updates `CHANGELOG.md`, tags and creates a draft release |
@@ -51,6 +50,7 @@ There are no local tests. `.github/workflows/test.yml` runs the action on push a
 
 - Every `run:` step in a composite action needs `shell: bash`.
 - Never interpolate `${{ inputs.* }}` or other untrusted expressions directly into `run:`. Pass them through `env:` and quote the variable.
+- Put shell scripts the action runs in `scripts/` and call them through `$GITHUB_ACTION_PATH` / `github.action_path`.
 - Quote shell variables, including `"$GITHUB_OUTPUT"`.
 - Do not check out the caller's repository inside the action; callers check out what they need.
 - Pin actions to a version tag. Dependabot (`.github/dependabot.yml`) groups all action updates weekly.

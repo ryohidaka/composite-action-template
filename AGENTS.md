@@ -8,7 +8,7 @@ A GitHub **template repository** for building [composite actions](https://docs.g
 It serves two roles at once:
 
 1. **The template itself.** When someone creates a repository from it, `template-cleanup.yml` rewrites the placeholders and removes template-only files. It tells the template apart from generated repositories by the "Template repository" setting (`is_template`) and skips forks, so keep that setting enabled here.
-2. **A working sample action.** The root `action.yml` is a "Hello World" composite action that CI tests, and that is released as `ryohidaka/composite-action-template`.
+2. **A working sample action.** The root `action.yml` is an empty composite action (`steps: []`) that CI tests, and that is released as `ryohidaka/composite-action-template`. Keep it empty (no steps, inputs, outputs or scripts) so that generated repositories have nothing to delete before they start.
 
 There is a single `action.yml` for both roles. Its `name`, `author` and `description` hold placeholders, which are valid YAML strings, so CI can still run it with `uses: ./`. Do not reintroduce a separate template copy of `action.yml`.
 
@@ -16,8 +16,7 @@ There is a single `action.yml` for both roles. Its `name`, `author` and `descrip
 
 | Path                                          | Purpose                                                                                                                         |
 | --------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| `action.yml`                                  | Sample composite action (inputs `who-to-greet`, output `random-number`); metadata uses placeholders                             |
-| `scripts/`                                    | Shell scripts called by the action through `$GITHUB_ACTION_PATH` / `github.action_path`                                         |
+| `action.yml`                                  | Empty sample composite action (`steps: []`); metadata uses placeholders                                                         |
 | `templates/README.md`                         | README for generated repositories; copied over the root `README.md` with placeholders substituted                               |
 | `templates/AGENTS.md`                         | AGENTS.md for generated repositories; copied over this file with placeholders substituted. Keep it in step with this file       |
 | `.github/workflows/test.yml`                  | Runs the action with `uses: ./`                                                                                                 |
@@ -79,7 +78,8 @@ There are no local tests. On push and on pull requests to `main`, `.github/workf
 ### Composite actions and workflows
 
 - Every `run:` step in a composite action needs `shell: bash`.
-- Never interpolate `${{ inputs.* }}` or other untrusted expressions directly into `run:`. Pass them through `env:` and quote the variable, as the `Set Greeting` step does.
+- Never interpolate `${{ inputs.* }}` or other untrusted expressions directly into `run:`. Pass them through `env:` and quote the variable.
+- Put shell scripts the action runs in `scripts/` and call them through `$GITHUB_ACTION_PATH` / `github.action_path`.
 - Quote shell variables, including `"$GITHUB_OUTPUT"`.
 - Pin actions to a version tag. Dependabot (`.github/dependabot.yml`) groups all action updates weekly.
 - Give workflows least-privilege `permissions:`.
