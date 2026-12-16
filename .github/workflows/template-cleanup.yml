@@ -34,5 +34,5 @@ jobs:
       - name: Commit and push changes
         uses: ryohidaka/action-commit-push@v0.6.0
         with:
-          commit-message: "chore: Template cleanup"
+          commit-message: "chore: template cleanup"
           rebase: true
