@@ -36,7 +36,7 @@ There is a single `action.yml` for both roles. Its `name`, `author` and `descrip
 
 ## Template placeholders
 
-`template-cleanup.yml` replaces these in `templates/README.md` and `templates/AGENTS.md` (written to `README.md` and `AGENTS.md`) and in `action.yml` (in place):
+`.github/scripts/template-cleanup.sh` replaces these in `templates/README.md` and `templates/AGENTS.md` (written to `README.md` and `AGENTS.md`) and in `action.yml` (in place):
 
 | Placeholder      | Value                                                     |
 | ---------------- | --------------------------------------------------------- |
@@ -46,14 +46,14 @@ There is a single `action.yml` for both roles. Its `name`, `author` and `descrip
 | `%DISPLAY_NAME%` | Name without the `action-` prefix, title-cased: `Foo Bar` |
 | `%NAME_SHORT%`   | Name without the `action-` prefix: `foo-bar`              |
 
-It then deletes `templates/`, `LICENSE`, `CHANGELOG.md`, `.github/FUNDING.yml`, `test-template.yml`, the workflow and the script.
-The logic lives in `.github/scripts/template-cleanup.sh`; you can try it locally on a copy of the repository:
+It then deletes the template-only files: `templates/`, `LICENSE`, `CHANGELOG.md`, `.github/FUNDING.yml`, `test-template.yml`, `template-cleanup.yml` and the script itself.
+You can try it locally on a copy of the repository:
 
 ```sh
 REPOSITORY=octo/action-foo-bar DESCRIPTION="Example" .github/scripts/template-cleanup.sh
 ```
 
-If you add a template-only file, add it to the removal list in that script.
+If you add a template-only file, add it to the removal list in that script, to the list checked in `test-template.yml`, and to the list above.
 
 ## Tools and checks
 

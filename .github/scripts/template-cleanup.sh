@@ -59,7 +59,8 @@ replace_placeholders templates/AGENTS.md "$DESCRIPTION" >AGENTS.md
 replace_placeholders action.yml "$(escape_yaml "$DESCRIPTION")" >action.yml.tmp
 mv action.yml.tmp action.yml
 
-# Template-only files. Keep this list in sync with AGENTS.md.
+# Template-only files. Keep this list in sync with AGENTS.md and the check in
+# .github/workflows/test-template.yml.
 rm -rf \
 	templates \
 	LICENSE \

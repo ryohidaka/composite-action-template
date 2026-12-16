@@ -44,6 +44,7 @@ jobs:
             echo "::error::Placeholders were left unreplaced."
             status=1
           fi
+          # The template-only files removed by template-cleanup.sh.
           for path in templates LICENSE CHANGELOG.md .github/FUNDING.yml \
             .github/workflows/template-cleanup.yml .github/workflows/test-template.yml \
             .github/scripts/template-cleanup.sh; do
