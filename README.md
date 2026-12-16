@@ -11,21 +11,16 @@ Template to create composite-action for GitHub Actions.
 ## Usage
 
 ```yml
-on: [push]
+steps:
+  - id: foo
+    uses: ryohidaka/composite-action-template@v0.4.3
+    with:
+      who-to-greet: "Mona the Octocat"
 
-jobs:
-  action-name:
-    runs-on: ubuntu-latest
-    steps:
-      - id: foo
-        uses: ryohidaka/composite-action-template@v0.4.3
-        with:
-          who-to-greet: "Mona the Octocat"
-
-      - run: echo random-number "$RANDOM_NUMBER"
-        shell: bash
-        env:
-          RANDOM_NUMBER: ${{ steps.foo.outputs.random-number }}
+  - run: echo random-number "$RANDOM_NUMBER"
+    shell: bash
+    env:
+      RANDOM_NUMBER: ${{ steps.foo.outputs.random-number }}
 ```
 
 ## Inputs

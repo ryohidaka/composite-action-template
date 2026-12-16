@@ -8,13 +8,8 @@
 ## Usage
 
 ```yml
-on: [push]
-
-jobs:
-  %NAME_SHORT%:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: %AUTHOR%/%NAME%@v1
+steps:
+  - uses: %AUTHOR%/%NAME%@v1
 ```
 
 ## Inputs
