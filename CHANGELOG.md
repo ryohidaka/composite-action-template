@@ -1,5 +1,22 @@
 # Changelog
 
+## [0.4.4](https://github.com/ryohidaka/composite-action-template/compare/v0.4.3...v0.4.4) (2026-12-16)
+
+
+### Features
+
+* generate AGENTS.md for repositories created from the template ([dc88918](https://github.com/ryohidaka/composite-action-template/commit/dc88918d7ea5c3ec63905bf209e89355b1800683))
+
+
+### Bug Fixes
+
+* add shebang to goodbye.sh ([55c4fd4](https://github.com/ryohidaka/composite-action-template/commit/55c4fd4d0fa99b0590be7a5bd77685338eaa0d1a))
+* escape placeholder values in template cleanup ([aecf84b](https://github.com/ryohidaka/composite-action-template/commit/aecf84be767491729ec5a3e671c545b57e0dd321))
+* stop checking out the caller's repository in the action ([478a7ed](https://github.com/ryohidaka/composite-action-template/commit/478a7edd0e7cf96fa8be2e80d7e9707a88435e19))
+* detect the template repository by its settings in template cleanup ([7bd5f85](https://github.com/ryohidaka/composite-action-template/commit/7bd5f857899bb85cd674d2d436a0f3296f4dfccb))
+* keep the template cleanup test out of generated repositories ([1a1aefe](https://github.com/ryohidaka/composite-action-template/commit/1a1aefe7daa15f0b3d4b6baab4d286f48bfd7b91))
+* remove AGENTS.md in template cleanup ([652cdff](https://github.com/ryohidaka/composite-action-template/commit/652cdff75c46d981e753908c3fd35ef58135e221))
+
 ## [0.4.3](https://github.com/ryohidaka/composite-action-template/compare/v0.4.2...v0.4.3) (2025-12-12)
 
 
