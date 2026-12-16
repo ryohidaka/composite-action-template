@@ -19,6 +19,7 @@ There is a single `action.yml` for both roles. Its `name`, `author` and `descrip
 | `action.yml`                                  | Sample composite action (inputs `who-to-greet`, output `random-number`); metadata uses placeholders                             |
 | `scripts/`                                    | Shell scripts called by the action through `$GITHUB_ACTION_PATH` / `github.action_path`                                         |
 | `templates/README.md`                         | README for generated repositories; copied over the root `README.md` with placeholders substituted                               |
+| `templates/AGENTS.md`                         | AGENTS.md for generated repositories; copied over this file with placeholders substituted. Keep it in step with this file       |
 | `.github/workflows/test.yml`                  | Runs the action with `uses: ./`                                                                                                 |
 | `.github/workflows/test-template.yml`         | Runs `template-cleanup.sh` on a copy of the repository and checks the result; template-only                                     |
 | `.github/workflows/lint.yml`                  | Runs `hk check --all` with the tools from `mise.toml`                                                                           |
@@ -31,7 +32,7 @@ There is a single `action.yml` for both roles. Its `name`, `author` and `descrip
 
 ## Template placeholders
 
-`template-cleanup.yml` replaces these in `templates/README.md` (written to `README.md`) and in `action.yml` (in place):
+`template-cleanup.yml` replaces these in `templates/README.md` and `templates/AGENTS.md` (written to `README.md` and `AGENTS.md`) and in `action.yml` (in place):
 
 | Placeholder      | Value                                                     |
 | ---------------- | --------------------------------------------------------- |
@@ -41,7 +42,7 @@ There is a single `action.yml` for both roles. Its `name`, `author` and `descrip
 | `%DISPLAY_NAME%` | Name without the `action-` prefix, title-cased: `Foo Bar` |
 | `%NAME_SHORT%`   | Name without the `action-` prefix: `foo-bar`              |
 
-It then deletes `templates/`, this `AGENTS.md` (it describes the template), `LICENSE`, `CHANGELOG.md`, `.github/FUNDING.yml`, `test-template.yml`, the workflow and the script.
+It then deletes `templates/`, `LICENSE`, `CHANGELOG.md`, `.github/FUNDING.yml`, `test-template.yml`, the workflow and the script.
 The logic lives in `.github/scripts/template-cleanup.sh`; you can try it locally on a copy of the repository:
 
 ```sh

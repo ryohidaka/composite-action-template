@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Turns a repository generated from this template into a standalone action repository:
-# replaces the placeholders in README.md and action.yml, then removes template-only files.
+# replaces the placeholders in README.md, AGENTS.md and action.yml, then removes template-only files.
 #
 # Run by .github/workflows/template-cleanup.yml from the repository root.
 # Environment:
@@ -52,6 +52,7 @@ replace_placeholders() {
 }
 
 replace_placeholders templates/README.md "$DESCRIPTION" >README.md
+replace_placeholders templates/AGENTS.md "$DESCRIPTION" >AGENTS.md
 # action.yml quotes its values with double quotes.
 replace_placeholders action.yml "$(escape_yaml "$DESCRIPTION")" >action.yml.tmp
 mv action.yml.tmp action.yml
@@ -59,7 +60,6 @@ mv action.yml.tmp action.yml
 # Template-only files. Keep this list in sync with AGENTS.md.
 rm -rf \
 	templates \
-	AGENTS.md \
 	LICENSE \
 	CHANGELOG.md \
 	.github/FUNDING.yml \

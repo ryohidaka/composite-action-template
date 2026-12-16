@@ -35,11 +35,11 @@ jobs:
         working-directory: generated
         run: |
           status=0
-          if grep -nE '%(NAME|AUTHOR|DESCRIPTION|DISPLAY_NAME|NAME_SHORT)%' README.md action.yml; then
+          if grep -nE '%(NAME|AUTHOR|DESCRIPTION|DISPLAY_NAME|NAME_SHORT)%' README.md AGENTS.md action.yml; then
             echo "::error::Placeholders were left unreplaced."
             status=1
           fi
-          for path in templates AGENTS.md LICENSE CHANGELOG.md .github/FUNDING.yml \
+          for path in templates LICENSE CHANGELOG.md .github/FUNDING.yml \
             .github/workflows/template-cleanup.yml .github/workflows/test-template.yml \
             .github/scripts/template-cleanup.sh; do
             if [[ -e "$path" ]]; then
@@ -47,6 +47,10 @@ jobs:
               status=1
             fi
           done
+          if ! grep -qF 'octo/action-foo-bar' AGENTS.md; then
+            echo "::error::AGENTS.md was not generated from templates/AGENTS.md."
+            status=1
+          fi
           if [[ "$(head -n 1 README.md)" != "# Foo Bar" ]]; then
             echo "::error::Unexpected README title: $(head -n 1 README.md)"
             status=1
