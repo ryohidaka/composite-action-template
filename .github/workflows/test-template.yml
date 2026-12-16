@@ -15,7 +15,10 @@ jobs:
   # Simulates a repository generated from the template, which is the only place
   # template-cleanup.sh runs for real.
   template_cleanup:
-    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
@@ -26,6 +29,7 @@ jobs:
           git ls-files | tar -cf - -T - | tar -xf - -C generated
           cd generated
           .github/scripts/template-cleanup.sh
+        shell: bash
         env:
           # GITHUB_REPOSITORY cannot be overridden in a workflow.
           REPOSITORY: octo/action-foo-bar
