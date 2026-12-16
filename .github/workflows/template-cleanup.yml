@@ -1,29 +1,23 @@
-# GitHub Actions Workflow responsible for cleaning up the Composite Action Template repository from the template-specific files and configurations.
-# This workflow is supposed to be triggered automatically when a new template-based repository has been created.
-
 name: Template Cleanup
 
+# Turns a repository generated from the template into a standalone action repository on its
+# first push: runs .github/scripts/template-cleanup.sh, which also removes this workflow.
 on:
   push:
-    branches:
-      - main
+    branches: [main]
+
+permissions:
+  contents: write
+  actions: write
 
 jobs:
   # Run only in repositories generated from the template: not in the template itself
   # (marked as a template repository in its settings) and not in its forks.
   template-cleanup:
-    name: Template Cleanup
-
-    runs-on: ubuntu-latest
-
     if: ${{ !github.event.repository.is_template && !github.event.repository.fork }}
-
-    permissions:
-      contents: write
-      actions: write
-
+    runs-on: ubuntu-latest
     steps:
-      - name: Fetch Sources
+      - name: Checkout repository
         uses: actions/checkout@v7
 
       - name: Replace placeholders and remove template files
