@@ -28,6 +28,7 @@ There is a single `action.yml` for both roles. Its `name`, `author` and `descrip
 | `.github/scripts/`                            | Repository maintenance scripts. Not part of the action: action runtime scripts belong in `scripts/`                             |
 | `.github/workflows/dependabot-auto-merge.yml` | Auto-merges Dependabot patch and minor updates                                                                                  |
 | `cliff.toml`                                  | git-cliff configuration: changelog format and version bump rules                                                                |
+| `.gitattributes`                              | Checks files out with LF line endings, so `shell: bash` scripts also run on Windows runners                                     |
 
 ## Template placeholders
 

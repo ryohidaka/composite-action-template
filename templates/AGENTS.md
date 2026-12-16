@@ -18,6 +18,7 @@ Guidance for AI coding agents working in this repository.
 | `.github/scripts/`                            | Repository maintenance scripts. Not part of the action: action runtime scripts belong in `scripts/`             |
 | `.github/workflows/dependabot-auto-merge.yml` | Auto-merges Dependabot patch and minor updates                                                                  |
 | `cliff.toml`                                  | git-cliff configuration: changelog format and version bump rules                                                |
+| `.gitattributes`                              | Checks files out with LF line endings, so `shell: bash` scripts also run on Windows runners                     |
 
 When you change the inputs or outputs in `action.yml`, update the Usage, Inputs and Outputs sections of `README.md` and the checks in `.github/workflows/test.yml` to match.
 
