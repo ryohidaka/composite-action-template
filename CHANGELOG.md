@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.5.0](https://github.com/ryohidaka/composite-action-template/compare/v0.4.4...v0.5.0) (2026-12-16)
+
+
+### ⚠ BREAKING CHANGES
+
+* reduce the sample action to an empty composite action ([b2cfe6c](https://github.com/ryohidaka/composite-action-template/commit/b2cfe6c2dee167d31acf55df18ee935cc41e91f7))
+
 ## [0.4.4](https://github.com/ryohidaka/composite-action-template/compare/v0.4.3...v0.4.4) (2026-12-16)
 
 
