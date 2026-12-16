@@ -41,7 +41,7 @@ jobs:
         if: steps.version.outputs.version
         run: |
           git cliff --unreleased --tag "$VERSION" --strip all > "$RUNNER_TEMP/notes.md"
-          .github/scripts/update-changelog.sh "$VERSION"
+          .github/scripts/update-changelog.sh "$RUNNER_TEMP/notes.md"
         env:
           VERSION: ${{ steps.version.outputs.version }}
 

@@ -1,15 +1,16 @@
 #!/usr/bin/env bash
-# Adds the entry for the given version to the top of CHANGELOG.md, below its title.
-# The entry lists the commits since the latest tag, rendered with cliff.toml.
+# Adds a release entry to the top of CHANGELOG.md, below its title.
 #
-# Usage: .github/scripts/update-changelog.sh <version>   (e.g. v0.5.0)
+# Usage: .github/scripts/update-changelog.sh <entry-file>
+# The entry file holds the release notes rendered by git-cliff, e.g.
+#   git cliff --unreleased --tag v0.5.0 --strip all >notes.md
 set -euo pipefail
 
-version="${1:?usage: $0 <version>}"
+entry_file="${1:?usage: $0 <entry-file>}"
 changelog="CHANGELOG.md"
 title="# Changelog"
 
-entry=$(git cliff --unreleased --tag "$version" --strip all)
+entry=$(cat "$entry_file")
 
 body=""
 if [[ -f "$changelog" ]]; then
