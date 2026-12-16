@@ -3,6 +3,7 @@
     "hverlin.mise-vscode",
     "oxc.oxc-vscode",
     "mkhl.shfmt",
-    "github.vscode-github-actions"
+    "github.vscode-github-actions",
+    "ryohidaka.github-actions-branding-preview"
   ]
 }
