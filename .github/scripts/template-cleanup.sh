@@ -63,4 +63,5 @@ rm -rf \
 	CHANGELOG.md \
 	.github/FUNDING.yml \
 	.github/workflows/template-cleanup.yml \
+	.github/workflows/test-template.yml \
 	.github/scripts/template-cleanup.sh

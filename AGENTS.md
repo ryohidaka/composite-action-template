@@ -20,6 +20,7 @@ There is a single `action.yml` for both roles. Its `name`, `author` and `descrip
 | `scripts/`                                    | Shell scripts called by the action through `$GITHUB_ACTION_PATH` / `github.action_path`                                         |
 | `templates/README.md`                         | README for generated repositories; copied over the root `README.md` with placeholders substituted                               |
 | `.github/workflows/test.yml`                  | Runs the action with `uses: ./`                                                                                                 |
+| `.github/workflows/test-template.yml`         | Runs `template-cleanup.sh` on a copy of the repository and checks the result; template-only                                     |
 | `.github/workflows/lint.yml`                  | Runs `hk check --all` with the tools from `mise.toml`                                                                           |
 | `.github/workflows/release.yml`               | Run by hand: computes the next version with git-cliff, updates `CHANGELOG.md`, tags and creates a draft release                 |
 | `.github/workflows/bump-uses.yml`             | On release publish, updates the version in the README usage example to the latest published release                             |
@@ -40,7 +41,7 @@ There is a single `action.yml` for both roles. Its `name`, `author` and `descrip
 | `%DISPLAY_NAME%` | Name without the `action-` prefix, title-cased: `Foo Bar` |
 | `%NAME_SHORT%`   | Name without the `action-` prefix: `foo-bar`              |
 
-It then deletes `templates/`, `LICENSE`, `CHANGELOG.md`, `.github/FUNDING.yml`, the workflow and the script.
+It then deletes `templates/`, `LICENSE`, `CHANGELOG.md`, `.github/FUNDING.yml`, `test-template.yml`, the workflow and the script.
 The logic lives in `.github/scripts/template-cleanup.sh`; you can try it locally on a copy of the repository:
 
 ```sh
@@ -70,7 +71,7 @@ Before you finish a change, run:
 hk check --all      # or `hk fix --all` to apply fixes
 ```
 
-There are no local tests. The action is exercised by `.github/workflows/test.yml` on push and on pull requests to `main`.
+There are no local tests. On push and on pull requests to `main`, `.github/workflows/test.yml` runs the action and `.github/workflows/test-template.yml` runs the template cleanup.
 
 ## Conventions
 
